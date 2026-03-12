@@ -1,0 +1,562 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mini Petal Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fff0f7,#ffe4f1,#ffd9ec);
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:white;
+box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-family:'Pacifico',cursive;
+font-size:28px;
+background:linear-gradient(45deg,#ff3e8a,#ff7ab6);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.menu button{
+margin-left:15px;
+border:none;
+background:none;
+font-size:16px;
+cursor:pointer;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:50px 20px 10px;
+font-family:'Playfair Display',serif;
+font-size:46px;
+background:linear-gradient(45deg,#ff3e8a,#ff6ec7,#ff8fab);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.tagline{
+text-align:center;
+color:#777;
+margin-bottom:30px;
+}
+
+/* CATEGORY */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:20px;
+}
+
+.card{
+width:200px;
+height:110px;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+color:white;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card:nth-child(1){background:linear-gradient(135deg,#ff7eb3,#ff758c);}
+.card:nth-child(2){background:linear-gradient(135deg,#ffb199,#ff0844);}
+.card:nth-child(3){background:linear-gradient(135deg,#f6d365,#fda085);}
+.card:nth-child(4){background:linear-gradient(135deg,#a18cd1,#fbc2eb);}
+
+.card:hover{transform:scale(1.08);}
+
+/* PRODUCTS */
+
+.products{
+display:none;
+padding:40px 20px;
+text-align:center;
+}
+
+.product-grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+}
+
+.product{
+width:200px;
+background:white;
+border-radius:20px;
+padding:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:.4s;
+}
+
+.product img{
+width:100%;
+border-radius:15px;
+}
+
+.product:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.price{
+color:#ff4f87;
+font-weight:600;
+}
+
+.order{
+display:inline-block;
+margin-top:10px;
+padding:8px 14px;
+background:#25D366;
+color:white;
+border-radius:10px;
+text-decoration:none;
+}
+
+.back{
+margin-top:30px;
+padding:10px 20px;
+border:none;
+background:#ff4f87;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* PAGES */
+
+.page{
+display:none;
+padding:60px 20px;
+text-align:center;
+}
+
+.review{
+max-width:400px;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:15px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+max-width:900px;
+margin:auto;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+/* PETALS */
+
+.petals{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.petal{
+position:absolute;
+top:-50px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px) rotate(0deg);opacity:1;}
+100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* SOCIAL */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:14px 18px;
+border-radius:30px;
+text-decoration:none;
+}
+
+.instagram{
+position:fixed;
+bottom:70px;
+right:20px;
+background:#E1306C;
+color:white;
+padding:14px 18px;
+border-radius:30px;
+text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.card{width:45%;}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:480px){
+
+.card{width:100%;}
+.product-grid{grid-template-columns:1fr;}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="petals" id="petals"></div>
+
+<nav>
+
+<div class="logo">Mini Petal</div>
+
+<div class="menu">
+<button onclick="showHome()">Home</button>
+<button onclick="openPage('about')">About</button>
+<button onclick="openPage('reviews')">Reviews</button>
+<button onclick="openPage('works')">Works</button>
+</div>
+
+</nav>
+
+<header>Mini Petal Studio</header>
+<div class="tagline">Cute Gifts For Beautiful Moments</div>
+
+<!-- HOME -->
+
+<div id="home" class="container">
+
+<div class="card" onclick="showSection('hampers')">🎁 Hampers</div>
+<div class="card" onclick="showSection('bouquets')">💐 Bouquets</div>
+<div class="card" onclick="showSection('flowers')">🌷 Flowers</div>
+<div class="card" onclick="showSection('custom')">✨ Custom Gifts</div>
+
+</div>
+
+<!-- HAMPERS -->
+
+<div id="hampers" class="products">
+
+<h2>Hampers</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://picsum.photos/200?1">
+<p>Scrunchie Hamper</p>
+<p class="price">₹299</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Scrunchie%20Hamper">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?2">
+<p>Clutch Hamper</p>
+<p class="price">₹399</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Clutch%20Hamper">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?3">
+<p>Earring Hamper</p>
+<p class="price">₹249</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Earring%20Hamper">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?4">
+<p>Premium Hamper</p>
+<p class="price">₹599</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Premium%20Hamper">Order</a>
+</div>
+
+</div>
+
+<button class="back" onclick="showHome()">Back</button>
+
+</div>
+
+<!-- BOUQUETS -->
+
+<div id="bouquets" class="products">
+
+<h2>Bouquets</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://picsum.photos/200?5">
+<p>Rose Bouquet</p>
+<p class="price">₹349</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Rose%20Bouquet">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?6">
+<p>Chocolate Bouquet</p>
+<p class="price">₹399</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Chocolate%20Bouquet">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?7">
+<p>Teddy Bouquet</p>
+<p class="price">₹449</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Teddy%20Bouquet">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?8">
+<p>Premium Bouquet</p>
+<p class="price">₹699</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Premium%20Bouquet">Order</a>
+</div>
+
+</div>
+
+<button class="back" onclick="showHome()">Back</button>
+
+</div>
+
+<!-- FLOWERS -->
+
+<div id="flowers" class="products">
+
+<h2>Flowers</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://picsum.photos/200?9">
+<p>Red Roses</p>
+<p class="price">₹199</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Red%20Roses">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?10">
+<p>Pink Roses</p>
+<p class="price">₹219</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Pink%20Roses">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?11">
+<p>Lily Flowers</p>
+<p class="price">₹249</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Lily%20Flowers">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?12">
+<p>Gerbera Flowers</p>
+<p class="price">₹229</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Gerbera%20Flowers">Order</a>
+</div>
+
+</div>
+
+<button class="back" onclick="showHome()">Back</button>
+
+</div>
+
+<!-- CUSTOM -->
+
+<div id="custom" class="products">
+
+<h2>Custom Gifts</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://picsum.photos/200?13">
+<p>Photo Frame Gift</p>
+<p class="price">₹299</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Photo%20Frame%20Gift">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?14">
+<p>Birthday Gift Box</p>
+<p class="price">₹499</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Birthday%20Gift%20Box">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?15">
+<p>Couple Gift</p>
+<p class="price">₹549</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Couple%20Gift">Order</a>
+</div>
+
+<div class="product">
+<img src="https://picsum.photos/200?16">
+<p>Custom Name Hamper</p>
+<p class="price">₹599</p>
+<a class="order" href="https://wa.me/919552006250?text=Hi%20I%20want%20Custom%20Name%20Hamper">Order</a>
+</div>
+
+</div>
+
+<button class="back" onclick="showHome()">Back</button>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+
+<h2>About Mini Petal Studio</h2>
+
+<p>Mini Petal Studio creates beautiful handmade gifts, hampers, bouquets and flower arrangements for special moments like birthdays, anniversaries and surprises.</p>
+
+</div>
+
+<!-- REVIEWS -->
+
+<div id="reviews" class="page">
+
+<h2>Customer Reviews</h2>
+
+<div class="review">⭐⭐⭐⭐⭐ Amazing packaging and cute hamper!</div>
+<div class="review">⭐⭐⭐⭐⭐ Loved the bouquet quality.</div>
+<div class="review">⭐⭐⭐⭐⭐ Perfect surprise gift.</div>
+
+</div>
+
+<!-- WORKS -->
+
+<div id="works" class="page">
+
+<h2>Our Works</h2>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/300?1">
+<img src="https://picsum.photos/300?2">
+<img src="https://picsum.photos/300?3">
+<img src="https://picsum.photos/300?4">
+
+</div>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/919552006250">WhatsApp</a>
+<a class="instagram" href="https://instagram.com/__.artara">Instagram</a>
+
+<script>
+
+let petalsContainer=document.getElementById("petals")
+
+for(let i=0;i<20;i++){
+
+let petal=document.createElement("div")
+
+petal.classList.add("petal")
+
+petal.innerHTML="🌸"
+
+petal.style.left=Math.random()*100+"%"
+
+petal.style.animationDuration=5+Math.random()*5+"s"
+
+petalsContainer.appendChild(petal)
+
+}
+
+function showSection(section){
+
+hideAll()
+
+document.getElementById(section).style.display="block"
+
+}
+
+function openPage(page){
+
+hideAll()
+
+document.getElementById(page).style.display="block"
+
+}
+
+function showHome(){
+
+hideAll()
+
+document.getElementById("home").style.display="flex"
+
+}
+
+function hideAll(){
+
+document.getElementById("home").style.display="none"
+
+let pages=document.querySelectorAll(".products,.page")
+
+pages.forEach(p=>{
+
+p.style.display="none"
+
+})
+
+}
+
+showHome()
+
+</script>
+
+</body>
+</html>
+
